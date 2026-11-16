@@ -8,7 +8,7 @@ OBJCOPY = $(CROSS)objcopy
 HOSTCC = gcc
 HOSTCFLAGS = -O2 -w -I./host/include
 
-VERSION = 0x0202
+VERSION = 0x0203
 
 FIREBEE_COD = ./nonfree/firebee1.rbf
 

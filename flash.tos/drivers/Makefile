@@ -13,7 +13,7 @@ STRIP = $(CROSS)strip
 OBJCOPY = $(CROSS)objcopy
 rm = rm
 
-VERSION = 0x0102
+VERSION = 0x0103
 
 ATICOD = ../nonfree/ativcm20.cod
 

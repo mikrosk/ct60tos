@@ -46,7 +46,7 @@ long save_regs[16];
 #endif
 #endif
 
-#define BETA_VERSION "beta 15"
+#define BETA_VERSION ""
 
 #undef DEBUG
 
@@ -1204,7 +1204,9 @@ void init_with_sdram(void) /* before booting, after the SDRAM init and the PCI d
 	Cconout(buf[0]);
 	Cconout('.');
 	Cconws(&buf[1]);
-	Cconws(" " BETA_VERSION " ");
+	Cconout(' ');
+	if(BETA_VERSION[0])
+		Cconws(BETA_VERSION " ");
 	for(i = 0; i < 5; i++) /* day, month, date, hour, min */
 	{
 		ltoa(buf, (long)DATE[i] + 10000, 10);
