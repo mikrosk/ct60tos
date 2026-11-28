@@ -128,12 +128,15 @@ boot_video:
 	bra.s .clocks
 .sv_video:
 	bsr ikbd_keys
+	cmp.w #2,D7             // no VGA monitor on the Falcon's own video
+	bne.s .sv_unused        // port: boot as if no SuperVidel were fitted
 	move.l _sysbase,A0      // header ROM
 	move.l 0x24(A0),A0      // kbshift
 	moveq #0xF,D0
 	and.b (A0),D0
-	cmp.b #2,D0             // left shift alone: boot as if no SuperVidel
-	bne.s .clocks           // were fitted
+	cmp.b #2,D0             // left shift alone: likewise
+	bne.s .clocks
+.sv_unused:
 	bsr videl_screen
 	bsr set_external_clock  // the board is still known here: no clock measure
 	move.l phystop,A0
